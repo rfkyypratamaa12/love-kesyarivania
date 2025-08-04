@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Love Message</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #message-box {
+      z-index: 10;
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 3px solid #e91e63;
+      border-radius: 25px;
+      padding: 30px 40px;
+      max-width: 720px;
+      font-size: 1.4em;
+      color: #e91e63;
+      white-space: pre-wrap;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 2s ease;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 1.2em;
+      background-color: #e91e63;
+      animation: blink 0.8s infinite;
+      margin-left: 3px;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .heart {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: #ff69b4;
+      transform: rotate(45deg);
+      animation: float 6s infinite ease-in;
+      opacity: 0.8;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: #ff69b4;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -7.5px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -7.5px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    #reply-btn {
+      display: block;
+      margin: 30px auto 0;
+      background-color: #e91e63;
+      color: white;
+      padding: 12px 28px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 0 12px #e91e63;
+      transition: all 0.3s ease;
+    }
+
+    #reply-btn:hover {
+      background-color: #d81b60;
+      box-shadow: 0 0 20px #ff4081;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      #message-box {
+        font-size: 1.1em;
+        padding: 20px;
+        margin: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Music -->
+  <audio id="bg-music" autoplay loop hidden>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Falling Hearts -->
+  <script>
+    for (let i = 0; i < 40; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      heart.style.animationDelay = Math.random() + 's';
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <!-- Message Box -->
+  <div id="message-box">
+    <span id="text"></span><span class="cursor"></span>
+    <button id="reply-btn" onclick="alert('Aku juga sayang kamu 💖')">Balas Pesan 💌</button>
+  </div>
+
+  <!-- Typing Effect -->
+  <script>
+    const message = `Hai sayang 💖
+
+Selamat Hari Girlfriend yaa!
+Aku cuma mau bilang...
+
+Aku bersyukur banget punya kamu 🥺
+Makasih udah selalu ada buat aku.
+Kamu itu rumah, kamu itu damai💘
+
+ini mass ikii bikin sendirii buatt 
+cantiknya masss ikii lohh sendirii💘
+
+maaff yaa mass ikii baruu bisa kirim sekarang
+soalnya emang baru jadi web nya sayang 
+maacii yaa papayy, semangatt yaa sekolahnya kamu💘
+
+Aku cinta kamu, hari ini dan seterusnya. 💘`;
+
+    let i = 0;
+    function typeText() {
+      if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeText, 40);
+      }
+    }
+
+    window.onload = () => {
+      typeText();
+      // autoplay workaround for some browsers
+      const music = document.getElementById('bg-music');
+      document.body.addEventListener('click', () => music.play(), { once: true });
+    };
+  </script>
+
+</body>
+</html>
